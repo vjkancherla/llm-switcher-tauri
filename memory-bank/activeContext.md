@@ -1,7 +1,7 @@
 # Active Context
 
 Updated: 2026-12-17
-Head: 0ee986b (feature/tauri-app, 1 ahead of origin)
+Head: feature/tauri-app (local, ahead of origin; no PR)
 
 ## Next Action
 none — repo pushed; all queued work complete.

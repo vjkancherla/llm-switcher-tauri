@@ -1,7 +1,7 @@
 # Progress
 
 Updated: 2026-12-17
-Head: 0ee986b (feature/tauri-app, 1 ahead of origin)
+Head: feature/tauri-app (local, ahead of origin; no PR)
 
 ## Working
 - v0.1.6 is the live release: `releases/v0.1.6/` (`.app`, `.dmg`, manifest). Nothing committed.
