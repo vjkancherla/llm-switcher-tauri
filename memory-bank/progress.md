@@ -1,7 +1,7 @@
 # Progress
 
 Updated: 2026-12-17
-Head: none (no commits yet; unborn branch feature/tauri-app)
+Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
 
 ## Working
 - v0.1.6 is the live release: `releases/v0.1.6/` (`.app`, `.dmg`, manifest). Nothing committed.
@@ -14,6 +14,7 @@ Head: none (no commits yet; unborn branch feature/tauri-app)
 - v0.1.6 built; `releases/` top level is now only `archive/` + `v0.1.6/`.
 - `npm test` green; version files agree at 0.1.6.
 - v0.1.6 installed to `/Applications/LLM Switcher.app`, registered with Launch Services, launches by name and path.
+- Public GitHub repo `vjkancherla/llm-switcher-tauri` created; initial commit 7389e7a pushed to `feature/tauri-app` (also the remote default branch).
 
 ## Broken (confirmed by execution)
 - none
@@ -34,4 +35,4 @@ Head: none (no commits yet; unborn branch feature/tauri-app)
 - App rename task cancelled: user chose "Keep LLM Switcher".
 
 ## Next Step
-none — all queued work complete; installed app is running from /Applications.
+none — repo pushed; all queued work complete.

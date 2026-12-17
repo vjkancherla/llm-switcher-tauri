@@ -1,17 +1,17 @@
 # Active Context
 
 Updated: 2026-12-17
-Head: none (no commits yet; unborn branch feature/tauri-app)
+Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
 
 ## Next Action
-none — all queued work complete; app installed and running from /Applications.
+none — repo pushed; all queued work complete.
 
 ## Verified State
 - `/Applications/LLM Switcher.app` → 0.1.6, launched by `open -a` → 2026-12-17
 - `npm test` → 0 → 2026-12-17
 - `npm run build:release` → 0 → 2026-12-17 (v0.1.6)
 - `releases/` top level: `archive/` + `v0.1.6/` only; v0.1.0–v0.1.5 in `releases/archive/`
-- v0.1.6 launch not observed.
+- Public repo `vjkancherla/llm-switcher-tauri` pushed at 7389e7a → 2026-12-17
 
 ## Unverified / Assumed
 - New LLM icon and monochrome tray template not yet seen on screen by the user.
