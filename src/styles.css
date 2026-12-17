@@ -1,0 +1,265 @@
+/* Atari ST / GEM interpretation — tokens from atari-st.md.
+   No dark variant: this style is deliberately single-scheme light. */
+:root {
+  --ink: #111111;
+  --paper: #ffffff;
+  --green: #00a05b;
+  --green-dark: #007a44;
+  --red: #bd1818;
+  --focus: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  /* Fine stipple desktop, as in the reference. */
+  background-color: var(--green);
+  background-image: radial-gradient(var(--green-dark) 0.8px, transparent 0.9px);
+  background-size: 4px 4px;
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 100vh;
+  margin: 0;
+  padding: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.gem-window {
+  width: 100%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 12px);
+}
+
+.title-bar {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border-bottom: 2px solid var(--ink);
+  background: repeating-linear-gradient(45deg, var(--ink) 0 1px, var(--paper) 1px 4px);
+}
+
+.ctl {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ctl .minus {
+  display: block;
+  width: 8px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.ctl:hover {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.ctl:active {
+  background: var(--ink);
+}
+
+.ctl:active .minus {
+  background: var(--paper);
+}
+
+.title {
+  justify-self: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 1px 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.directory {
+  padding: 6px 9px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.dir-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  width: 100%;
+  padding: 4px 3px;
+  border: 0;
+  border-bottom: 1px dotted var(--ink);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dir-row:last-child {
+  border-bottom: 0;
+}
+
+.dir-row:hover {
+  background: rgba(17, 17, 17, 0.08);
+}
+
+.dir-row[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dir-row .idx {
+  opacity: 0.7;
+}
+
+.dir-row[aria-selected="true"] .idx {
+  opacity: 1;
+}
+
+.dir-row .nm {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.dir-row .tag {
+  color: var(--red);
+  font-weight: bold;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dir-row[aria-selected="true"] .tag {
+  color: var(--paper);
+}
+
+.status-strip {
+  border-top: 2px solid var(--ink);
+  padding: 6px 10px;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.status-strip.busy {
+  font-weight: bold;
+}
+
+.progress {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.progress i {
+  width: 12px;
+  height: 13px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.progress i.on {
+  background: repeating-linear-gradient(45deg, var(--ink) 0 1px, var(--paper) 1px 3px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 4px 10px 10px;
+}
+
+.gem-btn {
+  font: inherit;
+  font-weight: bold;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 5px 14px;
+  cursor: pointer;
+}
+
+.gem-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.gem-btn:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.gem-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px dotted var(--ink);
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.foot span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 6px;
+  }
+  .gem-window {
+    max-height: calc(100vh - 16px);
+  }
+  .dir-row {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .dir-row .tag {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

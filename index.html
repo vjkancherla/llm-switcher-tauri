@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Switcher</title>
+  </head>
+  <body>
+    <main class="gem-window">
+      <div class="title-bar" data-tauri-drag-region>
+        <button
+          id="hide"
+          class="ctl"
+          type="button"
+          aria-label="Hide window to menu bar"
+          title="Hide to menu bar (⌘H)"
+        >
+          <span class="minus" aria-hidden="true"></span>
+        </button>
+        <span class="title" data-tauri-drag-region>LLM Switcher</span>
+      </div>
+
+      <div id="models" class="directory" role="listbox" aria-label="Models"></div>
+
+      <div class="status-strip" id="status" role="status" aria-live="polite">
+        No model loaded
+      </div>
+
+      <div class="actions">
+        <button id="start" class="gem-btn" type="button" disabled>Start</button>
+        <button id="stop" class="gem-btn" type="button">Stop server</button>
+      </div>
+
+      <div class="foot">
+        <span id="endpoint"></span>
+        <span id="version"></span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
