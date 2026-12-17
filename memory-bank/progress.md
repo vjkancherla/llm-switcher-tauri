@@ -1,7 +1,7 @@
 # Progress
 
 Updated: 2026-12-17
-Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
+Head: 0ee986b (feature/tauri-app, 1 ahead of origin)
 
 ## Working
 - v0.1.6 is the live release: `releases/v0.1.6/` (`.app`, `.dmg`, manifest). Nothing committed.
@@ -34,6 +34,7 @@ Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
 - Swift + `NSBitmapImageRep` renders clean PNG icons locally without PIL/ImageMagick or network.
 - User found illustrative icon directions "too fancy" — prefers a single letter.
 - App rename task cancelled: user chose "Keep LLM Switcher".
+- Client setup must use port 8050 from the shared config, not the code fallback 8080; verified live via /v1/models.
 
 ## Next Step
 none — repo pushed; all queued work complete.

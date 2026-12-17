@@ -1,7 +1,7 @@
 # Active Context
 
 Updated: 2026-12-17
-Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
+Head: 0ee986b (feature/tauri-app, 1 ahead of origin)
 
 ## Next Action
 none — repo pushed; all queued work complete.
@@ -11,6 +11,7 @@ none — repo pushed; all queued work complete.
 - `npm test` → 0 → 2026-12-17
 - `npm run build:release` → 0 → 2026-12-17 (v0.1.6)
 - `releases/` top level: `archive/` + `v0.1.6/` only; v0.1.0–v0.1.5 in `releases/archive/`
+- Live endpoint `http://127.0.0.1:8050/v1/models` → id `local-model` → 2026-12-17
 - Public repo `vjkancherla/llm-switcher-tauri` pushed at 7389e7a → 2026-12-17
 
 ## Unverified / Assumed
@@ -21,8 +22,7 @@ none — repo pushed; all queued work complete.
 - none
 
 ## Verbatim Corrections
-- "let's not touch this repository" — original local-llm-switcher stays untouched.
-- "reimplement everything in Rust, please" — no delegation to the Python `llm` script.
+- "let's not touch this repository" — original local-llm-switcher stays untouched; "reimplement everything in Rust, please" — no delegation to the Python `llm` script.
 - "a dock window and a menu bar icon as well".
 - "versioned always" + "auto-incremented for every release".
 - "remove any unnecessary headers or menu bars. only keep what we need."
@@ -35,6 +35,6 @@ none — repo pushed; all queued work complete.
 - App rename cancelled 2026-12-17: user chose "Keep LLM Switcher".
 
 ## Watch out
-- No agent-side downloads or network diagnostics on this connection; the user's link jams.
-- All queued tasks are done; do not start new work uninvited.
+- No agent-side downloads or network diagnostics on this connection; the user's link jams. All queued tasks are done; do not start new work uninvited.
+- Shared config sets port `8050`; code default `8080` is only a fallback. Client snippets use 8050.
 - Archiving is automatic in `scripts/build.mjs`: every build moves older `v*` dirs to `releases/archive/`.

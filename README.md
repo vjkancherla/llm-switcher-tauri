@@ -63,8 +63,9 @@ model loads from Hugging Face via `-hf` (a one-time download), or from a local
 GGUF with `"path"`. Edit the `models` array to taste — see
 [Adding a model](#adding-a-model).
 
-Host defaults to `127.0.0.1` and port to `8080`; the app shows the effective
-`http://host:port` in the window footer. State (PID, current model) lives in
+Host is `127.0.0.1` and the port comes from `defaults.port` — `8050` in the
+current config (the code falls back to `8080` only if `port` is absent). The app
+shows the effective `http://host:port` in the window footer. State (PID, current model) lives in
 `~/.local/state/llm-switch/`.
 
 ## Configure OpenCode
@@ -85,7 +86,7 @@ Create or edit `opencode.jsonc` in your project, or globally at
       "name": "Local llama-server",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1"
+        "baseURL": "http://127.0.0.1:8050/v1"
       },
       "models": {
         "local-model": {
@@ -117,16 +118,16 @@ Create or edit `opencode.jsonc` in your project, or globally at
   (131072 in the bundled defaults).
 - Run `opencode` and select the model with `/models` if it isn't already active.
   Config changes reload live; `/reload` forces a full reload.
-- The port in `baseURL` must match `port` in your config (8080 in the template).
+- The port in `baseURL` must match `port` in your config (8050 in the template).
   The app's footer shows the actual value; you can also check the running
-  endpoint with `curl http://127.0.0.1:8080/v1/models`.
+  endpoint with `curl http://127.0.0.1:8050/v1/models`.
 
 ## Configure Cline (legacy)
 
 If you still use Cline: start any model from the app, then in Cline:
 
 - Provider: **OpenAI Compatible**
-- Base URL: `http://127.0.0.1:8080/v1`
+- Base URL: `http://127.0.0.1:8050/v1`
 - API key: anything non-empty (`local`)
 - Model ID: **`local-model`**
 
@@ -143,8 +144,8 @@ If Cline rejects the model ID: check whether "use different models for Plan and
 Act" is enabled under Features, since that's a second model setting that also
 needs pointing at `local-model`.
 
-The base URL port (`8080` here) must match `port` in your config. Change both
-the config and this URL if you move off the default port.
+The base URL port (`8050` here) must match `port` in your config. Change both
+the config and this URL if you move off this port.
 
 ## Use
 
