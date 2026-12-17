@@ -15,6 +15,7 @@ Head: 7389e7a (feature/tauri-app, tracking origin/feature/tauri-app)
 - `npm test` green; version files agree at 0.1.6.
 - v0.1.6 installed to `/Applications/LLM Switcher.app`, registered with Launch Services, launches by name and path.
 - Public GitHub repo `vjkancherla/llm-switcher-tauri` created; initial commit 7389e7a pushed to `feature/tauri-app` (also the remote default branch).
+- README expanded to mirror the original tool: Install, Configure, OpenCode, Cline, Use, Adding a model — all adapted to the Tauri UI, no `llm` CLI commands.
 
 ## Broken (confirmed by execution)
 - none
